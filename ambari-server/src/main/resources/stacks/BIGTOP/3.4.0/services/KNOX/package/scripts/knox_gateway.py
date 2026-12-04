@@ -177,10 +177,10 @@ class KnoxGatewayDefault(KnoxGateway):
     # and the pid file ends up knox-owned by construction.
     Execute(format(
         "kpid=''; "
-        "for p in $(pgrep -f 'bin/gateway.jar' -u {knox_user}); do "
+        "for p in $(pgrep -f '[b]in/gateway.jar' -u {knox_user}); do "
         "  if tr '\\0' '\\n' < /proc/$p/environ 2>/dev/null | grep -q '^KNOX_GATEWAY_DATA_DIR={knox_gateway_data_dir}$'; then kpid=$p; break; fi; "
         "done; "
-        "[ -z \"$kpid\" ] && [ \"$(pgrep -f 'bin/gateway.jar' -u {knox_user} | wc -l)\" = '1' ] && kpid=$(pgrep -f 'bin/gateway.jar' -u {knox_user}); "
+        "[ -z \"$kpid\" ] && [ \"$(pgrep -f '[b]in/gateway.jar' -u {knox_user} | wc -l)\" = '1' ] && kpid=$(pgrep -f '[b]in/gateway.jar' -u {knox_user}); "
         "if [ -n \"$kpid\" ]; then echo $kpid > {knox_pid_dir}/gateway.pid; fi"),
         user=params.knox_user,
         tries=3, try_sleep=5)
