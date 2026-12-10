@@ -42,21 +42,21 @@ def setup_ranger_knox(upgrade_type=None):
       if params.has_namenode:
         try:
           params.HdfsResource("/ranger/audit",
-                             type="directory",
-                             action="create_on_execute",
-                             owner=params.hdfs_user,
-                             group=params.hdfs_user,
-                             mode=0o755,
-                             recursive_chmod=True
-          )
+                              type="directory",
+                              action="create_on_execute",
+                              owner=params.hdfs_user,
+                              group=params.hdfs_user,
+                              mode=0o755,
+                              recursive_chmod=True
+                              )
           params.HdfsResource("/ranger/audit/knox",
-                             type="directory",
-                             action="create_on_execute",
-                             owner=params.knox_user,
-                             group=params.knox_user,
-                             mode=0o700,
-                             recursive_chmod=True
-          )
+                              type="directory",
+                              action="create_on_execute",
+                              owner=params.knox_user,
+                              group=params.knox_user,
+                              mode=0o700,
+                              recursive_chmod=True
+                              )
           params.HdfsResource(None, action="execute")
         except Exception as err:
           Logger.exception("Audit directory creation in HDFS for KNOX Ranger plugin failed with error:\n{0}".format(err))
@@ -64,13 +64,13 @@ def setup_ranger_knox(upgrade_type=None):
         if params.namenode_hosts is not None and len(params.namenode_hosts) > 1:
           Logger.info('Ranger Knox plugin is enabled in NameNode HA environment along with audit to Hdfs enabled, creating hdfs-site.xml')
           XmlConfig("hdfs-site.xml",
-            conf_dir=params.knox_conf_dir,
-            configurations=params.config['configurations']['hdfs-site'],
-            configuration_attributes=params.config['configurationAttributes']['hdfs-site'],
-            owner=params.knox_user,
-            group=params.knox_group,
-            mode=0o644
-          )
+                    conf_dir=params.knox_conf_dir,
+                    configurations=params.config['configurations']['hdfs-site'],
+                    configuration_attributes=params.config['configurationAttributes']['hdfs-site'],
+                    owner=params.knox_user,
+                    group=params.knox_group,
+                    mode=0o644
+                    )
         else:
           File(format('{knox_conf_dir}/hdfs-site.xml'), action="delete")
 
@@ -84,13 +84,16 @@ def setup_ranger_knox(upgrade_type=None):
                         params.policy_user, params.policymgr_mgr_url,
                         params.enable_ranger_knox, conf_dict=params.knox_conf_dir,
                         component_user=params.knox_user, component_group=params.knox_group, cache_service_list=['knox'],
-                        plugin_audit_properties=params.config['configurations']['ranger-knox-audit'], plugin_audit_attributes=params.config['configurationAttributes']['ranger-knox-audit'],
-                        plugin_security_properties=params.config['configurations']['ranger-knox-security'], plugin_security_attributes=params.config['configurationAttributes']['ranger-knox-security'],
-                        plugin_policymgr_ssl_properties=params.config['configurations']['ranger-knox-policymgr-ssl'], plugin_policymgr_ssl_attributes=params.config['configurationAttributes']['ranger-knox-policymgr-ssl'],
+                        plugin_audit_properties=params.config['configurations']['ranger-knox-audit'], plugin_audit_attributes=
+                        params.config['configurationAttributes']['ranger-knox-audit'],
+                        plugin_security_properties=params.config['configurations']['ranger-knox-security'], plugin_security_attributes=
+                        params.config['configurationAttributes']['ranger-knox-security'],
+                        plugin_policymgr_ssl_properties=params.config['configurations']['ranger-knox-policymgr-ssl'], plugin_policymgr_ssl_attributes=
+                        params.config['configurationAttributes']['ranger-knox-policymgr-ssl'],
                         component_list=['knox-server'], audit_db_is_enabled=params.xa_audit_db_is_enabled,
                         credential_file=params.credential_file, xa_audit_db_password=params.xa_audit_db_password,
                         ssl_truststore_password=params.ssl_truststore_password, ssl_keystore_password=params.ssl_keystore_password, policy_config_dict = params.ranger_policy_config if params.ranger_policy_config else None,
-                        stack_version_override = stack_version, skip_if_rangeradmin_down= not params.retryAble,api_version=api_version,
+                        stack_version_override = stack_version, skip_if_rangeradmin_down= not params.retryAble, api_version=api_version,
                         is_security_enabled = params.security_enabled,
                         is_stack_supports_ranger_kerberos = params.stack_supports_ranger_kerberos,
                         component_user_principal=params.knox_principal_name if params.security_enabled else None,
@@ -100,14 +103,14 @@ def setup_ranger_knox(upgrade_type=None):
       if params.has_namenode:
         Logger.info("Stack supports core-site.xml creation for Ranger plugin and Namenode is installed, creating create core-site.xml from namenode configurations")
         setup_configuration_file_for_required_plugins(component_user = params.knox_user, component_group = params.knox_group,
-                                             create_core_site_path = params.knox_conf_dir, configurations = params.config['configurations']['core-site'],
-                                             configuration_attributes = params.config['configurationAttributes']['core-site'], file_name='core-site.xml',
-                                             xml_include_file=params.mount_table_xml_inclusion_file_full_path, xml_include_file_content=params.mount_table_content)
+                                                      create_core_site_path = params.knox_conf_dir, configurations = params.config['configurations']['core-site'],
+                                                      configuration_attributes = params.config['configurationAttributes']['core-site'], file_name='core-site.xml',
+                                                      xml_include_file=params.mount_table_xml_inclusion_file_full_path, xml_include_file_content=params.mount_table_content)
       else:
         Logger.info("Stack supports core-site.xml creation for Ranger plugin and Namenode is not installed, creating create core-site.xml from default configurations")
         setup_configuration_file_for_required_plugins(component_user = params.knox_user, component_group = params.knox_group,
-                                             create_core_site_path = params.knox_conf_dir, configurations = { 'hadoop.security.authentication' : 'kerberos' if params.security_enabled else 'simple' },
-                                             configuration_attributes = {}, file_name='core-site.xml')
+                                                      create_core_site_path = params.knox_conf_dir, configurations = {'hadoop.security.authentication' : 'kerberos' if params.security_enabled else 'simple'},
+                                                      configuration_attributes = {}, file_name='core-site.xml')
     else:
       Logger.info("Stack does not support core-site.xml creation for Ranger plugin, skipping core-site.xml configurations")
 

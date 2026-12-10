@@ -56,7 +56,7 @@ class KnoxGateway(Script):
 
     File(os.path.join(params.knox_conf_dir, 'topologies', 'sandbox.xml'),
          action = "delete",
-    )
+         )
 
   def configure(self, env, upgrade_type=None):
     import params
@@ -135,7 +135,7 @@ class KnoxGatewayDefault(KnoxGateway):
     if os.path.islink(params.knox_managed_pid_symlink):
       Link(params.knox_managed_pid_symlink,
            to = params.knox_pid_dir,
-      )
+           )
 
     update_knox_logfolder_permissions()
 
@@ -158,7 +158,7 @@ class KnoxGatewayDefault(KnoxGateway):
                            'KNOX_GATEWAY_PID_DIR': params.knox_pid_dir,
                            'KNOX_GATEWAY_DATA_DIR': knox_gateway_data_dir},
               not_if=no_op_test
-      )
+              )
     except:
       show_logs(params.knox_logs_dir, params.knox_user)
       raise
@@ -196,14 +196,14 @@ class KnoxGatewayDefault(KnoxGateway):
       Execute(daemon_cmd,
               environment={'JAVA_HOME': params.java_home},
               user=params.knox_user,
-      )
+              )
     except:
       show_logs(params.knox_logs_dir, params.knox_user)
       raise
     
     File(params.knox_pid_file,
          action="delete",
-    )
+         )
 
   def status(self, env):
     import status_params
@@ -220,7 +220,7 @@ class KnoxGatewayDefault(KnoxGateway):
             user=params.knox_user,
             environment={'JAVA_HOME': params.java_home},
             not_if=no_op_test
-    )
+            )
 
   def stopdemoldap(self, env):
     import params
@@ -232,8 +232,8 @@ class KnoxGatewayDefault(KnoxGateway):
             user=params.knox_user,
             )
     File(params.ldap_pid_file,
-      action = "delete"
-    )
+         action = "delete"
+         )
       
   def get_log_folder(self):
     import params

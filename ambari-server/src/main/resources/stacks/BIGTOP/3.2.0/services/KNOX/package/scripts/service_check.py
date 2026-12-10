@@ -89,7 +89,7 @@ class KnoxServiceCheckDefault(KnoxServiceCheck):
             user=params.smokeuser,
             timeout=5,
             logoutput=True
-    )
+            )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,83 @@
+_meta:
+  type: "config"
+  config_version: 2
+
+config:
+  dynamic:
+    authc:
+
+      basic_internal_auth_domain:
+        description: "Authenticate via internal users"
+        http_enabled: true
+        transport_enabled: true
+        order: 0
+
+        http_authenticator:
+          type: basic
+          challenge: false
+
+        authentication_backend:
+          type: internal
+
+      ldap_auth_domain:
+        description: "Authenticate via FreeIPA LDAP"
+        http_enabled: true
+        transport_enabled: true
+        order: 1
+
+        http_authenticator:
+          type: basic
+          challenge: true
+
+        authentication_backend:
+          type: ldap
+
+          config:
+            enable_ssl: true
+            enable_start_tls: false
+            enable_ssl_client_auth: false
+            verify_hostnames: true
+
+            hosts:
+  {% for host in ldap_hosts.split(',') %}
+              - "{{ host.strip() }}"
+  {% endfor %}
+
+            bind_dn: "{{ ldap_bind_dn }}"
+            password: "{{ ldap_bind_password }}"
+
+            userbase: "{{ ldap_userbase }}"
+            usersearch: "{{ ldap_usersearch }}"
+            username_attribute: "{{ ldap_username_attribute }}"
+
+    authz:
+
+      ldap:
+        description: "Authorize via FreeIPA LDAP groups"
+        http_enabled: true
+        transport_enabled: true
+
+        authorization_backend:
+          type: ldap
+
+          config:
+            enable_ssl: true
+            enable_start_tls: false
+            enable_ssl_client_auth: false
+            verify_hostnames: true
+
+            hosts:
+{% for host in ldap_hosts.split(',') %}
+- "{{ host.strip() }}"
+{% endfor %}
+
+bind_dn: "{{ ldap_bind_dn }}"
+password: "{{ ldap_bind_password }}"
+
+userbase: "{{ ldap_userbase }}"
+usersearch: "{{ ldap_usersearch }}"
+username_attribute: "{{ ldap_username_attribute }}"
+
+rolebase: "{{ ldap_groupbase }}"
+rolesearch: "{{ ldap_rolesearch }}"
+userrolename: "{{ ldap_userrolename }}"

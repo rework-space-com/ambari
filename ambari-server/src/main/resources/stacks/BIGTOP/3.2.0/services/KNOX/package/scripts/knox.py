@@ -45,7 +45,7 @@ def knox():
             configurations=params.config['configurations']['gateway-site'],
             configuration_attributes=params.config['configurationAttributes']['gateway-site'],
             owner=params.knox_user
-  )
+            )
 
   # Manually overriding service logon user & password set by the installation package
   ServiceConfig(params.knox_gateway_win_service_name,
@@ -56,44 +56,44 @@ def knox():
   File(os.path.join(params.knox_conf_dir, "gateway-log4j.properties"),
        owner=params.knox_user,
        content=params.gateway_log4j
-  )
+       )
   # added for ODP 1.2
   if params.knoxlogj2_enabled:
       File(os.path.join(params.knox_conf_dir, "gateway-log4j2.xml"),
-       owner=params.knox_user,
-       content=params.gateway_log4j2
-      )
+           owner=params.knox_user,
+           content=params.gateway_log4j2
+           )
 
   File(os.path.join(params.knox_conf_dir, "topologies", "default.xml"),
        mode=0o600,
        group=params.knox_group,
        owner=params.knox_user,
        content=InlineTemplate(params.topology_template)
-  )
+       )
 
   if params.admin_topology_template:
     File(os.path.join(params.knox_conf_dir, "topologies", "admin.xml"),
-       mode=0o600,
-       group=params.knox_group,
-       owner=params.knox_user,
-       content=InlineTemplate(params.admin_topology_template)
-    )
+         mode=0o600,
+         group=params.knox_group,
+         owner=params.knox_user,
+         content=InlineTemplate(params.admin_topology_template)
+         )
 
   if params.version_formatted and check_stack_feature(StackFeature.KNOX_SSO_TOPOLOGY, params.version_formatted):
     knoxsso_topology_template_content = get_config("knoxsso-topology")
     if knoxsso_topology_template_content:
       File(os.path.join(params.knox_conf_dir, "topologies", "knoxsso.xml"),
-        mode=0o600,
-        group=params.knox_group,
-        owner=params.knox_user,
-        content=InlineTemplate(params.knoxsso_topology_template)
-      )
+           mode=0o600,
+           group=params.knox_group,
+           owner=params.knox_user,
+           content=InlineTemplate(params.knoxsso_topology_template)
+           )
 
   if params.security_enabled:
-    TemplateConfig( os.path.join(params.knox_conf_dir, "krb5JAASLogin.conf"),
-        owner = params.knox_user,
-        template_tag = None
-    )
+    TemplateConfig(os.path.join(params.knox_conf_dir, "krb5JAASLogin.conf"),
+                   owner = params.knox_user,
+                   template_tag = None
+                   )
 
   if not os.path.isfile(params.knox_master_secret_path):
     cmd = format('cmd /C {knox_client_bin} create-master --master {knox_master_secret!p}')
@@ -104,14 +104,15 @@ def knox():
 @OsFamilyFuncImpl(os_family=OsFamilyImpl.DEFAULT)
 def knox():
     import params
-    Directory([params.knox_data_dir, params.knox_logs_dir, params.knox_pid_dir, params.knox_conf_dir, os.path.join(params.knox_conf_dir, "topologies"), params.knox_descriptors_dir, params.knox_shared_providers_dir],
+    Directory([params.knox_data_dir, params.knox_logs_dir, params.knox_pid_dir, params.knox_conf_dir, os.path.join(
+        params.knox_conf_dir, "topologies"), params.knox_descriptors_dir, params.knox_shared_providers_dir],
               owner = params.knox_user,
               group = params.knox_group,
               create_parents = True,
               cd_access = "a",
               mode = 0o755,
               recursive_ownership = True,
-    )
+              )
 
     XmlConfig("gateway-site.xml",
               conf_dir=params.knox_conf_dir,
@@ -119,29 +120,29 @@ def knox():
               configuration_attributes=params.config['configurationAttributes']['gateway-site'],
               owner=params.knox_user,
               group=params.knox_group,
-    )
+              )
 
     File(format("{params.knox_conf_dir}/gateway-log4j.properties"),
          mode=0o644,
          group=params.knox_group,
          owner=params.knox_user,
          content=InlineTemplate(params.gateway_log4j)
-    )
+         )
 
     if(params.knox_log4j2_support):
       File(os.path.join(params.knox_conf_dir, "gateway-log4j2.xml"),
-        owner=params.knox_user,
-        group=params.knox_group,
-        content=InlineTemplate(params.knox_gateway_log4j2_template),
-        mode=0o644
-      )
+           owner=params.knox_user,
+           group=params.knox_group,
+           content=InlineTemplate(params.knox_gateway_log4j2_template),
+           mode=0o644
+           )
 
     File(format("{params.knox_conf_dir}/topologies/default.xml"),
          mode=0o600,
          group=params.knox_group,
          owner=params.knox_user,
          content=InlineTemplate(params.admin_topology_template)
-    )
+         )
 
     if params.admin_topology_template:
       File(format("{params.knox_conf_dir}/topologies/admin.xml"),
@@ -149,22 +150,22 @@ def knox():
            group=params.knox_group,
            owner=params.knox_user,
            content=InlineTemplate(params.admin_topology_template)
-      )
+           )
 
     knoxsso_topology_template_content = get_config("knoxsso-topology")
     if knoxsso_topology_template_content:
       File(os.path.join(params.knox_conf_dir, "topologies", "knoxsso.xml"),
-          mode=0o600,
-          group=params.knox_group,
-          owner=params.knox_user,
-          content=InlineTemplate(params.knoxsso_topology_template)
-      )
+           mode=0o600,
+           group=params.knox_group,
+           owner=params.knox_user,
+           content=InlineTemplate(params.knoxsso_topology_template)
+           )
 
     if params.security_enabled:
-      TemplateConfig( format("{knox_conf_dir}/krb5JAASLogin.conf"),
-                      owner = params.knox_user,
-                      template_tag = None
-      )
+      TemplateConfig(format("{knox_conf_dir}/krb5JAASLogin.conf"),
+                     owner = params.knox_user,
+                     template_tag = None
+                     )
 
     generate_logfeeder_input_config('knox', Template("input.config-knox.json.j2", extra_imports=[default]))
 
@@ -175,7 +176,7 @@ def knox():
             user=params.knox_user,
             environment={'JAVA_HOME': params.java_home},
             not_if=master_secret_exist,
-    )
+            )
 
     cmd = format('{knox_client_bin} create-cert --hostname {knox_host_name_in_cluster}')
     cert_store_exist = as_user(format('test -f {knox_cert_store_path}'), params.knox_user)
@@ -184,7 +185,7 @@ def knox():
             user=params.knox_user,
             environment={'JAVA_HOME': params.java_home},
             not_if=cert_store_exist,
-    )
+            )
 
 
 @OsFamilyFuncImpl(os_family=OSConst.WINSRV_FAMILY)
@@ -212,4 +213,4 @@ def update_knox_logfolder_permissions():
             cd_access = "a",
             mode=0o700,
             recursive_ownership = True,
-  )
+            )

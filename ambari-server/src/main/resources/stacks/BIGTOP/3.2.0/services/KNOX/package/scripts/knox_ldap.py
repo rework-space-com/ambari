@@ -33,14 +33,14 @@ def _ldap_common():
          group=params.knox_group,
          owner=params.knox_user,
          content=InlineTemplate(params.ldap_log4j)
-    )
+         )
 
     File(os.path.join(params.knox_conf_dir, 'users.ldif'),
          mode=params.mode,
          group=params.knox_group,
          owner=params.knox_user,
          content=params.users_ldif
-    )
+         )
 
 @OsFamilyFuncImpl(os_family=OSConst.WINSRV_FAMILY)
 def ldap():

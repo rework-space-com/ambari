@@ -158,7 +158,6 @@ def _get_directory_mappings_during_upgrade():
   directories that need to be backed up and their output tarball archive targets
   :return:  the dictionary of directory to tarball mappings
   """
-  import params
 
   # the data directory is always a symlink to the "correct" data directory in /var/lib/knox
   # such as /var/lib/knox/data or /var/lib/knox/data-2.4.0.0-1234

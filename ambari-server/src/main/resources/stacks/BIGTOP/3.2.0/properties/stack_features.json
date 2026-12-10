@@ -87,6 +87,16 @@
         "min_version": "3.1.1.0"
       },
       {
+        "name": "knox_versioned_data_dir",
+        "description": "Use versioned data dir for Knox (AMBARI-13164)",
+        "min_version": "1.0.0.0"
+      },
+      {
+        "name": "knox_sso_topology",
+        "description": "Knox SSO Topology support (AMBARI-13975)",
+        "min_version": "2.3.8.0"
+      },
+      {
         "name": "core_site_for_ranger_plugins",
         "description": "Adding core-site.xml in when Ranger plugin is enabled for Storm, Kafka, and Knox.",
         "min_version": "3.3.0"
